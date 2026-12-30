@@ -31,6 +31,11 @@ export default function Subject() {
                   secondary
                   onPress={() => router.push({ pathname: '/lecture/new', params: { subjectId: id } })}
                 />
+                <Button
+                  title="Добавить практическую работу"
+                  secondary
+                  onPress={() => router.push({ pathname: '/lab/new', params: { subjectId: id } })}
+                />
               </>
             )}
             {course.sections.length === 0 && <Text style={textStyles.body}>Материалов пока нет.</Text>}

@@ -1,4 +1,4 @@
-import { ApiError, type Lab, type Lecture } from 'lms-client';
+import { ApiError, type Lab, type LabSettings, type Lecture } from 'lms-client';
 import { API_URL } from '@/config';
 import { authHeaders, reportUnauthorized, STALL_TIMEOUT } from './client';
 
@@ -13,15 +13,22 @@ type UploadForm = { fields?: [name: string, value: string][]; files: LocalFile[]
 export const uploadSolution = (labId: number, files: LocalFile[], options: TransferOptions) =>
   upload<Lab>('POST', `/api/labs/${labId}/submissions`, { files }, options);
 
-/** Создаёт лекцию предмета, а если указан её id, меняет существующую. */
+/** Новый материал создаётся в предмете, а с id меняется существующий. */
+type Target = { subjectId: number; id?: number };
+
 export const uploadLecture = (
-  { subjectId, id }: { subjectId: number; id?: number },
+  { subjectId, id }: Target,
   form: UploadForm,
   options: TransferOptions,
 ) =>
   id === undefined
     ? upload<Lecture>('POST', `/api/subjects/${subjectId}/lectures`, form, options)
     : upload<Lecture>('PUT', `/api/lectures/${id}`, form, options);
+
+export const uploadLab = ({ subjectId, id }: Target, form: UploadForm, options: TransferOptions) =>
+  id === undefined
+    ? upload<LabSettings>('POST', `/api/subjects/${subjectId}/labs`, form, options)
+    : upload<LabSettings>('PUT', `/api/labs/${id}/settings`, form, options);
 
 /** Запрос собран на XMLHttpRequest: fetch не сообщает, сколько уже передано. */
 function upload<T>(
