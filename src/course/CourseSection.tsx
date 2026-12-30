@@ -1,7 +1,8 @@
+import { router } from 'expo-router';
 import { formatDate, formatDateTime, formatScore, type Course } from 'lms-client';
 import { StyleSheet, Text, View } from 'react-native';
 import { lectureFilePath } from '@/api/download';
-import { Card, textStyles } from '@/ui/controls';
+import { Button, Card, textStyles } from '@/ui/controls';
 import { FileLink } from '@/ui/FileLink';
 import { colors } from '@/ui/theme';
 
@@ -43,14 +44,21 @@ function ItemDetails({ item: { lecture, test, lab } }: { item: Item }) {
   }
   if (test) {
     return (
-      <Details
-        parts={[
-          test.mandatory ? 'Обязательный тест' : 'Дополнительный тест',
-          test.timeLimitMinutes ? `${test.timeLimitMinutes} мин` : 'время без ограничения',
-          test.maxAttempts === null ? 'попытки без ограничения' : `попыток: ${test.maxAttempts}`,
-          test.deadline ? `срок: ${formatDateTime(test.deadline)}` : 'срок без ограничения',
-        ]}
-      />
+      <>
+        <Details
+          parts={[
+            test.mandatory ? 'Обязательный тест' : 'Дополнительный тест',
+            test.timeLimitMinutes ? `${test.timeLimitMinutes} мин` : 'время без ограничения',
+            test.maxAttempts === null ? 'попытки без ограничения' : `попыток: ${test.maxAttempts}`,
+            test.deadline ? `срок: ${formatDateTime(test.deadline)}` : 'срок без ограничения',
+          ]}
+        />
+        <Button
+          title="Открыть тест"
+          secondary
+          onPress={() => router.push({ pathname: '/test/[id]', params: { id: test.id } })}
+        />
+      </>
     );
   }
   if (lab) {

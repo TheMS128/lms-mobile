@@ -15,10 +15,11 @@ npm run android
 После перезапуска эмулятора порты нужно пробросить снова. Другой адрес сервера задаёт переменная
 `EXPO_PUBLIC_API_URL`. Развёрнутый сервер должен работать по HTTPS.
 
-## Проверка типов
+## Проверка
 
 ```bash
-npm run check
+npm run check   # типы
+npm test        # модульные тесты
 ```
 
 ## Общая библиотека
@@ -37,5 +38,6 @@ npm install https://github.com/TheMS128/lms-client/releases/download/v0.1.0/lms-
 | `src/app` | экраны (Expo Router) |
 | `src/api` | настройка lms-client, вход по токену, скачивание файлов |
 | `src/course` | содержимое предмета |
+| `src/testing` | прохождение теста |
 | `src/help` | руководство пользователя в Markdown |
 | `src/ui` | общие компоненты и цвета |
