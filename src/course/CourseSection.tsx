@@ -72,6 +72,11 @@ function ItemDetails({ item: { lecture, test, lab } }: { item: Item }) {
           ]}
         />
         {lab.state && <Text style={styles.state}>{describeState(lab)}</Text>}
+        <Button
+          title="Открыть работу"
+          secondary
+          onPress={() => router.push({ pathname: '/lab/[id]', params: { id: lab.id } })}
+        />
       </>
     );
   }

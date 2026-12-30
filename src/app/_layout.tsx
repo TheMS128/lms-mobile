@@ -53,6 +53,7 @@ function Screens() {
         <Stack.Screen name="subject/[id]" options={{ title: 'Предмет' }} />
         <Stack.Screen name="test/[id]/index" options={{ title: 'Тест' }} />
         <Stack.Screen name="test/[id]/attempt" options={{ title: 'Тест' }} />
+        <Stack.Screen name="lab/[id]" options={{ title: 'Практическая работа' }} />
         <Stack.Screen name="result/[id]" options={{ title: 'Результат теста' }} />
       </Stack.Protected>
       <Stack.Protected guard={status === 'signedOut'}>

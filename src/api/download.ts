@@ -2,13 +2,15 @@ import { Directory, File, Paths } from 'expo-file-system';
 import * as Sharing from 'expo-sharing';
 import { ApiError } from 'lms-client';
 import { API_URL } from '@/config';
-import { authHeaders, reportUnauthorized } from './client';
-
-/** Сколько ждать, если передача не продвигается (п. 4.4.3 ТЗ). */
-const STALL_TIMEOUT = 30_000;
+import { authHeaders, reportUnauthorized, STALL_TIMEOUT } from './client';
 
 export const lectureFilePath = (lectureId: number, fileId: number) =>
   `/subjects/download-lecture?id=${lectureId}&fileId=${fileId}`;
+
+export const labFilePath = (labId: number, fileId: number) =>
+  `/subjects/download-lab-attachment?id=${labId}&fileId=${fileId}`;
+
+export const submissionFilePath = (fileId: number) => `/labs/submission-file?fileId=${fileId}`;
 
 /**
  * Скачивает файл во временный каталог и передаёт его другому приложению.
