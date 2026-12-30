@@ -53,6 +53,8 @@ function Screens() {
         <Stack.Screen name="subject/[id]" options={{ title: 'Предмет' }} />
         <Stack.Screen name="statistics/[id]" options={{ title: 'Статистика' }} />
         <Stack.Screen name="course-statistics/[id]" options={{ title: 'Статистика' }} />
+        <Stack.Screen name="lecture/new" options={{ title: 'Новая лекция' }} />
+        <Stack.Screen name="lecture/[id]" options={{ title: 'Лекция' }} />
         <Stack.Screen name="test/[id]/index" options={{ title: 'Тест' }} />
         <Stack.Screen name="test/[id]/attempt" options={{ title: 'Тест' }} />
         <Stack.Screen name="lab/[id]" options={{ title: 'Практическая работа' }} />

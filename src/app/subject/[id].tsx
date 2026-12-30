@@ -20,15 +20,22 @@ export default function Subject() {
             {course.description ? <Text style={textStyles.body}>{course.description}</Text> : null}
             {course.grade && <GradeCard subjectId={id} grade={course.grade} />}
             {manages && (
-              <Button
-                title="Статистика"
-                secondary
-                onPress={() => router.push({ pathname: '/course-statistics/[id]', params: { id } })}
-              />
+              <>
+                <Button
+                  title="Статистика"
+                  secondary
+                  onPress={() => router.push({ pathname: '/course-statistics/[id]', params: { id } })}
+                />
+                <Button
+                  title="Добавить лекцию"
+                  secondary
+                  onPress={() => router.push({ pathname: '/lecture/new', params: { subjectId: id } })}
+                />
+              </>
             )}
             {course.sections.length === 0 && <Text style={textStyles.body}>Материалов пока нет.</Text>}
             {course.sections.map((section) => (
-              <CourseSection key={section.id} section={section} />
+              <CourseSection key={section.id} subjectId={id} section={section} />
             ))}
           </>
         )}

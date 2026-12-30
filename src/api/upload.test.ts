@@ -1,8 +1,8 @@
 import { ApiError } from 'lms-client';
 import { setExpiredHandler, setToken } from './client';
-import { uploadSolution } from './upload';
+import { uploadLecture, uploadSolution } from './upload';
 
-type Part = { uri: string; headers: Record<string, string> };
+type Part = { uri?: string; string?: string; fieldName: string; headers: Record<string, string> };
 
 /** Запрос, ответ на который задаёт тест. */
 class FakeRequest {
@@ -19,7 +19,10 @@ class FakeRequest {
   constructor() {
     FakeRequest.last = this;
   }
-  open() {}
+  target = '';
+  open(method: string, url: string) {
+    this.target = `${method} ${new URL(url).pathname}`;
+  }
   setRequestHeader(name: string, value: string) {
     this.headers[name] = value;
   }
@@ -67,6 +70,21 @@ test('имя файла уходит без кодирования, ответ �
   expect(request.parts[0]?.headers['content-disposition']).toBe(
     'form-data; name="files"; filename="Отчёт _1_.docx"',
   );
+});
+
+test('лекция уходит с полями и файлами: новая в предмет, существующая по своему адресу', () => {
+  const fields: [string, string][] = [['title', 'Индексы'], ['removedFileIds', '3'], ['removedFileIds', '4']];
+  const options = { signal: new AbortController().signal, onProgress: jest.fn() };
+
+  void uploadLecture({ subjectId: 7 }, { fields, files }, options).catch(() => {});
+  expect(FakeRequest.last.target).toBe('POST /api/subjects/7/lectures');
+  expect(FakeRequest.last.parts.map(({ fieldName, string, uri }) => [fieldName, string ?? uri])).toEqual([
+    ...fields,
+    ['files', 'file:///1'],
+  ]);
+
+  void uploadLecture({ subjectId: 7, id: 1 }, { fields, files: [] }, options).catch(() => {});
+  expect(FakeRequest.last.target).toBe('PUT /api/lectures/1');
 });
 
 test('отказ сервера приходит с объяснением', async () => {
