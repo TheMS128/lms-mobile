@@ -2,7 +2,7 @@ import MaterialIcons from '@expo/vector-icons/MaterialIcons';
 import { getDocumentAsync } from 'expo-document-picker';
 import { File } from 'expo-file-system';
 import { usePreventRemove } from 'expo-router';
-import type { Lab } from 'lms-client';
+import { useLms, type Lab } from 'lms-client';
 import { useState } from 'react';
 import { Alert, Pressable, StyleSheet, Text, View } from 'react-native';
 import { describeError } from '@/api/client';
@@ -14,6 +14,7 @@ import { deleteCopy, useSubmission } from './useSubmission';
 
 /** Файлы можно добавлять по частям и убирать до отправки. */
 export function SubmitForm({ lab }: { lab: Lab }) {
+  const lms = useLms();
   const [files, setFiles] = useState<LocalFile[]>([]);
   const [problem, setProblem] = useState<string>();
   const submission = useSubmission(lab.id);
@@ -76,7 +77,7 @@ export function SubmitForm({ lab }: { lab: Lab }) {
     if (found) {
       return;
     }
-    if (isOverdue(lab.deadline)) {
+    if (isOverdue(lab.deadline, lms.now())) {
       Alert.alert('Срок сдачи истёк', 'Решение будет отмечено как сданное с опозданием.', [
         { text: 'Отмена', style: 'cancel' },
         { text: 'Отправить', onPress: send },

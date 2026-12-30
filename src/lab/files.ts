@@ -30,5 +30,5 @@ export function formatSize(bytes: number) {
   return `${String(Math.ceil(value * 10) / 10).replace('.', ',')} ${unit}`;
 }
 
-/** Сервер присылает срок своим местным временем. */
-export const isOverdue = (deadline: string | null, now = new Date()) => deadline !== null && now > new Date(deadline);
+/** @param now время сервера: часы телефона могут идти неверно */
+export const isOverdue = (deadline: string | null, now: number) => deadline !== null && now > Date.parse(deadline);

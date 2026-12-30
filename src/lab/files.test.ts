@@ -22,9 +22,10 @@ test('размер показан в килобайтах или мегабай�
 });
 
 test('срок истекает после указанного времени', () => {
-  const deadline = '2027-01-25T18:00:00';
+  const deadline = '2027-01-25T15:00:00Z';
+  const time = Date.parse(deadline);
 
-  expect(isOverdue(deadline, new Date('2027-01-25T18:00:00'))).toBe(false);
-  expect(isOverdue(deadline, new Date('2027-01-25T18:00:01'))).toBe(true);
-  expect(isOverdue(null)).toBe(false);
+  expect(isOverdue(deadline, time)).toBe(false);
+  expect(isOverdue(deadline, time + 1000)).toBe(true);
+  expect(isOverdue(null, time)).toBe(false);
 });
