@@ -37,6 +37,7 @@ export function QueryScreen<T>({ query, children }: Props<T>) {
   return (
     <ScrollView
       contentContainerStyle={styles.page}
+      keyboardShouldPersistTaps="handled"
       refreshControl={<RefreshControl refreshing={pulled} onRefresh={() => void pull()} colors={[colors.primary]} />}
     >
       {error && (

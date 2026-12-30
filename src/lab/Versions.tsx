@@ -6,9 +6,14 @@ import { FileLink } from '@/ui/FileLink';
 import { colors } from '@/ui/theme';
 
 type Version = Lab['versions'][number];
+type Props = Pick<Lab, 'versions' | 'score' | 'maxScore'>;
 
-/** Все отправки студента, начиная с последней. */
-export function Versions({ lab: { versions, score, maxScore } }: { lab: Lab }) {
+/**
+ * Все отправки студента, начиная с последней.
+ *
+ * @param score действующая оценка: у последней проверенной версии
+ */
+export function Versions({ versions, score, maxScore }: Props) {
   const [latest] = versions;
   if (!latest) {
     return <Text style={textStyles.body}>Не сдано.</Text>;

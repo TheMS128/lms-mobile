@@ -40,5 +40,6 @@ npm install https://github.com/TheMS128/lms-client/releases/download/v0.2.0/lms-
 | `src/course` | содержимое предмета |
 | `src/testing` | прохождение теста |
 | `src/lab` | сдача практической работы |
+| `src/review` | проверка решений преподавателем |
 | `src/help` | руководство пользователя в Markdown |
 | `src/ui` | общие компоненты и цвета |
