@@ -1,8 +1,11 @@
+import { router } from 'expo-router';
 import { formatScore, type Course } from 'lms-client';
 import { Text } from 'react-native';
-import { Card, textStyles } from '@/ui/controls';
+import { Button, Card, textStyles } from '@/ui/controls';
 
-export function GradeCard({ grade }: { grade: NonNullable<Course['grade']> }) {
+type Props = { subjectId: number; grade: NonNullable<Course['grade']> };
+
+export function GradeCard({ subjectId, grade }: Props) {
   return (
     <Card>
       <Text style={textStyles.heading}>
@@ -12,6 +15,11 @@ export function GradeCard({ grade }: { grade: NonNullable<Course['grade']> }) {
       {grade.missingWorks.length > 0 && (
         <Text style={textStyles.note}>Для итоговой оценки осталось: {grade.missingWorks.join(', ')}</Text>
       )}
+      <Button
+        title="Статистика"
+        secondary
+        onPress={() => router.push({ pathname: '/statistics/[id]', params: { id: subjectId } })}
+      />
     </Card>
   );
 }

@@ -16,7 +16,7 @@ export default function Subject() {
         {(course) => (
           <>
             {course.description ? <Text style={textStyles.body}>{course.description}</Text> : null}
-            {course.grade && <GradeCard grade={course.grade} />}
+            {course.grade && <GradeCard subjectId={id} grade={course.grade} />}
             {course.sections.length === 0 && <Text style={textStyles.body}>Материалов пока нет.</Text>}
             {course.sections.map((section) => (
               <CourseSection key={section.id} section={section} />
