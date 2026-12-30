@@ -1,7 +1,6 @@
 import { useDeadlines, useSubjects } from 'lms-client';
 import { useCallback } from 'react';
-import { Text } from 'react-native';
-import { textStyles } from '@/ui/controls';
+import { Heading } from '@/ui/controls';
 import { QueryScreen } from '@/ui/QueryScreen';
 import { DeadlineList } from './DeadlineList';
 import { SubjectList } from './SubjectList';
@@ -11,13 +10,9 @@ export function StudentHome() {
     <QueryScreen query={useHome()}>
       {({ deadlines, subjects }) => (
         <>
-          <Text accessibilityRole="header" style={textStyles.heading}>
-            Ближайшие сроки
-          </Text>
+          <Heading>Ближайшие сроки</Heading>
           <DeadlineList deadlines={deadlines} />
-          <Text accessibilityRole="header" style={textStyles.heading}>
-            Предметы
-          </Text>
+          <Heading>Предметы</Heading>
           <SubjectList subjects={subjects} />
         </>
       )}
