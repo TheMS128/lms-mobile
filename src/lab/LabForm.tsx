@@ -119,7 +119,6 @@ export function LabForm({ subjectId, sections, lab }: Props) {
       <Button title="Добавить файлы" secondary disabled={busy} onPress={() => void add()} />
       <MaterialActions
         kind="lab"
-        id={lab?.id}
         saving={saving}
         deletion={deletion}
         changed={
@@ -129,6 +128,7 @@ export function LabForm({ subjectId, sections, lab }: Props) {
         onProblem={setProblem}
         share={files.length > 0 ? share : undefined}
         onSave={save}
+        onDelete={lab && (() => deletion.mutate({ kind: 'lab', id: lab.id }))}
       />
     </View>
   );

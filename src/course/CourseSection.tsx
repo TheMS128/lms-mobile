@@ -67,6 +67,13 @@ function ItemDetails({ subjectId, item: { lecture, test, lab } }: { subjectId: n
           secondary
           onPress={() => router.push({ pathname: '/test/[id]', params: { id: test.id } })}
         />
+        {manages && (
+          <Button
+            title="Изменить тест"
+            secondary
+            onPress={() => router.push({ pathname: '/test/[id]/edit', params: { id: test.id, subjectId } })}
+          />
+        )}
       </>
     );
   }
