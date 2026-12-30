@@ -1,6 +1,6 @@
 import { ApiError } from 'lms-client';
 import { setExpiredHandler, setToken } from './client';
-import { uploadLecture, uploadSolution } from './upload';
+import { uploadLab, uploadLecture, uploadSolution } from './upload';
 
 type Part = { uri?: string; string?: string; fieldName: string; headers: Record<string, string> };
 
@@ -85,6 +85,15 @@ test('лекция уходит с полями и файлами: новая в
 
   void uploadLecture({ subjectId: 7, id: 1 }, { fields, files: [] }, options).catch(() => {});
   expect(FakeRequest.last.target).toBe('PUT /api/lectures/1');
+});
+
+test('практическая работа уходит в предмет или по своему адресу', () => {
+  const options = { signal: new AbortController().signal, onProgress: jest.fn() };
+
+  void uploadLab({ subjectId: 7 }, { files: [] }, options).catch(() => {});
+  expect(FakeRequest.last.target).toBe('POST /api/subjects/7/labs');
+  void uploadLab({ subjectId: 7, id: 2 }, { files: [] }, options).catch(() => {});
+  expect(FakeRequest.last.target).toBe('PUT /api/labs/2/settings');
 });
 
 test('отказ сервера приходит с объяснением', async () => {
