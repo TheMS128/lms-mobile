@@ -1,14 +1,16 @@
-import { Stack, useLocalSearchParams } from 'expo-router';
+import { router, Stack, useLocalSearchParams } from 'expo-router';
 import { useCourse } from 'lms-client';
 import { Text } from 'react-native';
 import { CourseSection } from '@/course/CourseSection';
 import { GradeCard } from '@/course/GradeCard';
-import { textStyles } from '@/ui/controls';
+import { useManagesCourse } from '@/course/useManagesCourse';
+import { Button, textStyles } from '@/ui/controls';
 import { QueryScreen } from '@/ui/QueryScreen';
 
 export default function Subject() {
   const id = Number(useLocalSearchParams<{ id: string }>().id);
   const query = useCourse(id);
+  const manages = useManagesCourse();
   return (
     <>
       <Stack.Screen options={{ title: query.data?.title ?? 'Предмет' }} />
@@ -17,6 +19,13 @@ export default function Subject() {
           <>
             {course.description ? <Text style={textStyles.body}>{course.description}</Text> : null}
             {course.grade && <GradeCard subjectId={id} grade={course.grade} />}
+            {manages && (
+              <Button
+                title="Статистика"
+                secondary
+                onPress={() => router.push({ pathname: '/course-statistics/[id]', params: { id } })}
+              />
+            )}
             {course.sections.length === 0 && <Text style={textStyles.body}>Материалов пока нет.</Text>}
             {course.sections.map((section) => (
               <CourseSection key={section.id} section={section} />

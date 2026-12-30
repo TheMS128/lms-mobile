@@ -38,6 +38,15 @@ export function Card({ children }: PropsWithChildren) {
   return <View style={styles.card}>{children}</View>;
 }
 
+/** Заголовок части экрана. */
+export function Heading({ children }: { children: string }) {
+  return (
+    <Text accessibilityRole="header" style={styles.heading}>
+      {children}
+    </Text>
+  );
+}
+
 /** Строка списка, которая открывает другой экран. */
 export function Row({ title, note, onPress }: { title: string; note?: string; onPress: () => void }) {
   return (

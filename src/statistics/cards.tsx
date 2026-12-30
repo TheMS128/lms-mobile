@@ -1,6 +1,6 @@
 import { formatScore, type StudentStatistics } from 'lms-client';
 import { Text } from 'react-native';
-import { Card, textStyles } from '@/ui/controls';
+import { Card, Heading, textStyles } from '@/ui/controls';
 import { Meter } from './Meter';
 
 const MAX_SCORE = 100;
@@ -51,13 +51,5 @@ export function GroupCard({ statistics: { score, groupAverage } }: Props) {
       <Meter label="Средний балл группы" value={formatScore(groupAverage)} part={groupAverage} total={MAX_SCORE} muted />
       <Text style={textStyles.note}>Среднее считается по всей группе, включая вас.</Text>
     </Card>
-  );
-}
-
-function Heading({ children }: { children: string }) {
-  return (
-    <Text accessibilityRole="header" style={textStyles.heading}>
-      {children}
-    </Text>
   );
 }
