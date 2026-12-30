@@ -1,9 +1,10 @@
 import type { UseQueryResult } from '@tanstack/react-query';
 import { useFocusEffect } from 'expo-router';
 import { useCallback, useRef, useState, type ReactNode } from 'react';
-import { ActivityIndicator, RefreshControl, ScrollView, StyleSheet, Text, View } from 'react-native';
+import { RefreshControl, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { describeError } from '@/api/client';
 import { Button, textStyles } from './controls';
+import { LoadState } from './LoadState';
 import { colors } from './theme';
 
 type Props<T> = { query: UseQueryResult<T>; children: (data: T) => ReactNode };
@@ -31,18 +32,7 @@ export function QueryScreen<T>({ query, children }: Props<T>) {
   };
 
   if (data === undefined) {
-    return (
-      <View style={styles.center}>
-        {error && !isFetching ? (
-          <>
-            <Text style={[textStyles.error, styles.message]}>{describeError(error)}</Text>
-            <Button title="Повторить" onPress={() => void refetch()} />
-          </>
-        ) : (
-          <ActivityIndicator size="large" color={colors.primary} accessibilityLabel="Загрузка" />
-        )}
-      </View>
-    );
+    return <LoadState query={query} />;
   }
   return (
     <ScrollView
@@ -62,7 +52,5 @@ export function QueryScreen<T>({ query, children }: Props<T>) {
 
 const styles = StyleSheet.create({
   page: { padding: 16, paddingBottom: 32, gap: 12 },
-  center: { flex: 1, alignItems: 'center', justifyContent: 'center', padding: 24, gap: 16 },
-  message: { textAlign: 'center' },
   stale: { gap: 8 },
 });
