@@ -1,5 +1,5 @@
 import { router } from 'expo-router';
-import { formatDate, formatDateTime, formatScore, type Course } from 'lms-client';
+import { formatDate, formatDateTime, formatScore, useSession, type Course } from 'lms-client';
 import { StyleSheet, Text, View } from 'react-native';
 import { lectureFilePath } from '@/api/download';
 import { Button, Card, textStyles } from '@/ui/controls';
@@ -77,10 +77,23 @@ function ItemDetails({ item: { lecture, test, lab } }: { item: Item }) {
           secondary
           onPress={() => router.push({ pathname: '/lab/[id]', params: { id: lab.id } })}
         />
+        <ReviewButton labId={lab.id} />
       </>
     );
   }
   return null;
+}
+
+/** Проверяют решения преподаватель и администратор. */
+function ReviewButton({ labId }: { labId: number }) {
+  const role = useSession().data?.role;
+  return role === 'ROLE_TEACHER' || role === 'ROLE_ADMIN' ? (
+    <Button
+      title="Проверить решения"
+      secondary
+      onPress={() => router.push({ pathname: '/review/[id]', params: { id: labId } })}
+    />
+  ) : null;
 }
 
 function Details({ parts }: { parts: (string | null)[] }) {

@@ -33,7 +33,7 @@ export default function LabScreen() {
             <Text accessibilityRole="header" style={textStyles.heading}>
               Ваше решение
             </Text>
-            <Versions lab={lab} />
+            <Versions versions={lab.versions} score={lab.score} maxScore={lab.maxScore} />
           </Card>
           {lab.canSubmit ? (
             <SubmitForm lab={lab} />
