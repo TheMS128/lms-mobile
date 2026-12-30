@@ -3,6 +3,8 @@ import { API_URL } from '@/config';
 
 /** Сколько ждать ответа сервера (п. 4.4.3 ТЗ). */
 const TIMEOUT = 15_000;
+/** Сколько ждать, если передача файла не продвигается (п. 4.4.3 ТЗ). */
+export const STALL_TIMEOUT = 30_000;
 
 let token: string | null = null;
 let onExpired: () => void = () => {};
@@ -45,6 +47,8 @@ export function describeError(error: unknown): string {
       return 'Недостаточно прав для этого действия.';
     case 404:
       return 'Данные не найдены. Возможно, их удалили.';
+    case 413:
+      return 'Файлы слишком большие.';
     default:
       return `Сервер не смог выполнить запрос (код ${error.status}).`;
   }

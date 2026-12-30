@@ -36,8 +36,9 @@ npm install https://github.com/TheMS128/lms-client/releases/download/v0.1.0/lms-
 | Каталог | Назначение |
 |---|---|
 | `src/app` | экраны (Expo Router) |
-| `src/api` | настройка lms-client, вход по токену, скачивание файлов |
+| `src/api` | настройка lms-client, вход по токену, передача файлов |
 | `src/course` | содержимое предмета |
 | `src/testing` | прохождение теста |
+| `src/lab` | сдача практической работы |
 | `src/help` | руководство пользователя в Markdown |
 | `src/ui` | общие компоненты и цвета |
