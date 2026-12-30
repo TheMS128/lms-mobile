@@ -20,7 +20,7 @@ type Props = {
   lecture?: Lecture;
 };
 
-/** Форма лекции (Ф-10 ТЗ). Сохраняется целиком, после этого экран закрывается. */
+/** Форма лекции (Ф-12 ТЗ). Сохраняется целиком, после этого экран закрывается. */
 export function LectureForm({ subjectId, sections, lecture }: Props) {
   const [title, setTitle] = useState(lecture?.title ?? '');
   const [sectionId, setSectionId] = useState(lecture?.sectionId ?? null);
@@ -80,7 +80,6 @@ export function LectureForm({ subjectId, sections, lecture }: Props) {
       <Button title="Добавить файлы" secondary disabled={busy} onPress={() => void add()} />
       <MaterialActions
         kind="lecture"
-        id={lecture?.id}
         saving={saving}
         deletion={deletion}
         changed={
@@ -94,6 +93,7 @@ export function LectureForm({ subjectId, sections, lecture }: Props) {
         onProblem={setProblem}
         share={files.length > 0 ? share : undefined}
         onSave={save}
+        onDelete={lecture && (() => deletion.mutate({ kind: 'lecture', id: lecture.id }))}
       />
     </View>
   );

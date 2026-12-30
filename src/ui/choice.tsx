@@ -34,6 +34,22 @@ export function Choice({ kind, label, checked, disabled = false, onPress }: Choi
   );
 }
 
+/** Отметка без подписи: стоит рядом с полем, к которому относится. */
+export function Mark({ kind, label, checked, disabled = false, onPress }: ChoiceProps) {
+  return (
+    <Pressable
+      accessibilityRole={kind}
+      accessibilityLabel={label}
+      accessibilityState={{ checked, disabled }}
+      disabled={disabled}
+      onPress={onPress}
+      style={({ pressed }) => [styles.mark, (disabled || pressed) && styles.inactive]}
+    >
+      <MaterialIcons name={ICONS[kind][checked ? 'on' : 'off']} size={24} color={checked ? colors.primary : colors.muted} />
+    </Pressable>
+  );
+}
+
 type SelectProps = {
   label: string;
   options: { id: string; text: string }[];
@@ -90,6 +106,7 @@ export function Select({ label, options, selected, disabled = false, onSelect }:
 const styles = StyleSheet.create({
   choice: { minHeight: TOUCH, flexDirection: 'row', alignItems: 'center', gap: 12, paddingVertical: 6 },
   text: { flex: 1 },
+  mark: { width: TOUCH, height: TOUCH, alignItems: 'center', justifyContent: 'center' },
   inactive: { opacity: 0.6 },
   select: { gap: 6 },
   value: {

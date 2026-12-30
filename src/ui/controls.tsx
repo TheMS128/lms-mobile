@@ -25,11 +25,15 @@ export function Button({ title, onPress, busy = false, disabled = false, seconda
   );
 }
 
+export function Input({ style, ...input }: TextInputProps) {
+  return <TextInput style={[styles.input, style]} placeholderTextColor={colors.muted} {...input} />;
+}
+
 export function Field({ label, ...input }: { label: string } & TextInputProps) {
   return (
     <View style={styles.field}>
       <Text style={styles.label}>{label}</Text>
-      <TextInput accessibilityLabel={label} style={styles.input} placeholderTextColor={colors.muted} {...input} />
+      <Input accessibilityLabel={label} {...input} />
     </View>
   );
 }

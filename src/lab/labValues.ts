@@ -1,4 +1,5 @@
 import type { LabForm, LabSettings } from 'lms-client';
+import { parseWhole } from '@/course/numbers';
 
 const MAX_SCORE = 1000;
 
@@ -29,8 +30,7 @@ export function findLabProblem({ title, description, maxScore, published }: LabV
   if (!title.trim()) {
     return 'Введите название работы.';
   }
-  const score = maxScore.trim();
-  if (!/^\d+$/.test(score) || Number(score) < 1 || Number(score) > MAX_SCORE) {
+  if (parseWhole(maxScore, MAX_SCORE) === undefined) {
     return `Наибольший балл — целое число от 1 до ${MAX_SCORE}.`;
   }
   if (published && !description.trim() && fileCount === 0) {

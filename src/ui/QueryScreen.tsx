@@ -35,7 +35,7 @@ export function QueryScreen<T>({ query, children }: Props<T>) {
   }
   return (
     <ScrollView
-      contentContainerStyle={styles.page}
+      contentContainerStyle={pageStyles.page}
       keyboardShouldPersistTaps="handled"
       refreshControl={<RefreshControl refreshing={pulled} onRefresh={() => void pull()} colors={[colors.primary]} />}
     >
@@ -50,7 +50,10 @@ export function QueryScreen<T>({ query, children }: Props<T>) {
   );
 }
 
-const styles = StyleSheet.create({
+export const pageStyles = StyleSheet.create({
   page: { padding: 16, paddingBottom: 32, gap: 12 },
+});
+
+const styles = StyleSheet.create({
   stale: { gap: 8 },
 });
