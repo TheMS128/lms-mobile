@@ -11,7 +11,7 @@ type Section = Course['sections'][number];
 type Item = Section['items'][number];
 type Lab = NonNullable<Item['lab']>;
 
-export function CourseSection({ section }: { section: Section }) {
+export function CourseSection({ subjectId, section }: { subjectId: number; section: Section }) {
   return (
     <Card>
       <Text accessibilityRole="header" style={textStyles.heading}>
@@ -25,14 +25,15 @@ export function CourseSection({ section }: { section: Section }) {
             {item.title}
             {item.hidden && ' (скрыто)'}
           </Text>
-          <ItemDetails item={item} />
+          <ItemDetails subjectId={subjectId} item={item} />
         </View>
       ))}
     </Card>
   );
 }
 
-function ItemDetails({ item: { lecture, test, lab } }: { item: Item }) {
+function ItemDetails({ subjectId, item: { lecture, test, lab } }: { subjectId: number; item: Item }) {
+  const manages = useManagesCourse();
   if (lecture) {
     return (
       <>
@@ -40,6 +41,13 @@ function ItemDetails({ item: { lecture, test, lab } }: { item: Item }) {
         {lecture.files.map((file) => (
           <FileLink key={file.id} name={file.name} path={lectureFilePath(lecture.id, file.id)} />
         ))}
+        {manages && (
+          <Button
+            title="Изменить лекцию"
+            secondary
+            onPress={() => router.push({ pathname: '/lecture/[id]', params: { id: lecture.id, subjectId } })}
+          />
+        )}
       </>
     );
   }
@@ -78,21 +86,17 @@ function ItemDetails({ item: { lecture, test, lab } }: { item: Item }) {
           secondary
           onPress={() => router.push({ pathname: '/lab/[id]', params: { id: lab.id } })}
         />
-        <ReviewButton labId={lab.id} />
+        {manages && (
+          <Button
+            title="Проверить решения"
+            secondary
+            onPress={() => router.push({ pathname: '/review/[id]', params: { id: lab.id } })}
+          />
+        )}
       </>
     );
   }
   return null;
-}
-
-function ReviewButton({ labId }: { labId: number }) {
-  return useManagesCourse() ? (
-    <Button
-      title="Проверить решения"
-      secondary
-      onPress={() => router.push({ pathname: '/review/[id]', params: { id: labId } })}
-    />
-  ) : null;
 }
 
 function Details({ parts }: { parts: (string | null)[] }) {

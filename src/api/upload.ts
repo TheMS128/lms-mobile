@@ -1,16 +1,35 @@
-import { ApiError, type Lab } from 'lms-client';
+import { ApiError, type Lab, type Lecture } from 'lms-client';
 import { API_URL } from '@/config';
 import { authHeaders, reportUnauthorized, STALL_TIMEOUT } from './client';
 
 export type LocalFile = { uri: string; name: string; size: number; type?: string };
 
-type Options = { signal: AbortSignal; onProgress: (share: number) => void };
+export type TransferOptions = { signal: AbortSignal; onProgress: (share: number) => void };
 
-/**
- * Отправляет новую версию решения и возвращает обновлённую страницу работы.
- * Запрос собран на XMLHttpRequest: fetch не сообщает, сколько уже передано.
- */
-export function uploadSolution(labId: number, files: LocalFile[], { signal, onProgress }: Options): Promise<Lab> {
+/** Форма с файлами: поля и файлы, которые уйдут в поле files. */
+type UploadForm = { fields?: [name: string, value: string][]; files: LocalFile[] };
+
+/** Отправляет новую версию решения и возвращает обновлённую страницу работы. */
+export const uploadSolution = (labId: number, files: LocalFile[], options: TransferOptions) =>
+  upload<Lab>('POST', `/api/labs/${labId}/submissions`, { files }, options);
+
+/** Создаёт лекцию предмета, а если указан её id, меняет существующую. */
+export const uploadLecture = (
+  { subjectId, id }: { subjectId: number; id?: number },
+  form: UploadForm,
+  options: TransferOptions,
+) =>
+  id === undefined
+    ? upload<Lecture>('POST', `/api/subjects/${subjectId}/lectures`, form, options)
+    : upload<Lecture>('PUT', `/api/lectures/${id}`, form, options);
+
+/** Запрос собран на XMLHttpRequest: fetch не сообщает, сколько уже передано. */
+function upload<T>(
+  method: 'POST' | 'PUT',
+  path: string,
+  { fields = [], files }: UploadForm,
+  { signal, onProgress }: TransferOptions,
+): Promise<T> {
   return new Promise((resolve, reject) => {
     const request = new XMLHttpRequest();
     const stop = () => request.abort();
@@ -28,7 +47,7 @@ export function uploadSolution(labId: number, files: LocalFile[], { signal, onPr
         reportUnauthorized(headers.Authorization);
       }
       if (request.status >= 200 && request.status < 300 && body) {
-        resolve(body as Lab);
+        resolve(body as T);
       } else {
         reject(new ApiError(request.status, typeof body?.detail === 'string' ? body.detail : undefined));
       }
@@ -41,20 +60,28 @@ export function uploadSolution(labId: number, files: LocalFile[], { signal, onPr
     };
     signal.addEventListener('abort', stop);
 
-    request.open('POST', `${API_URL}/api/labs/${labId}/submissions`);
+    request.open(method, API_URL + path);
     Object.entries(headers).forEach(([name, value]) => request.setRequestHeader(name, value));
-    request.send(new SolutionForm(files));
+    request.send(new FileForm(fields, files));
   });
 }
 
 /** React Native кодирует имена файлов процентами, а сервер ждёт их как есть, иначе кириллица в них портится. */
-class SolutionForm extends FormData {
-  constructor(private readonly files: LocalFile[]) {
+class FileForm extends FormData {
+  constructor(
+    private readonly fields: [name: string, value: string][],
+    private readonly files: LocalFile[],
+  ) {
     super();
   }
 
   getParts() {
-    return this.files.map(({ uri, name, type = 'application/octet-stream' }) => ({
+    const fields = this.fields.map(([name, string]) => ({
+      string,
+      fieldName: name,
+      headers: { 'content-disposition': `form-data; name="${name}"` },
+    }));
+    const files = this.files.map(({ uri, name, type = 'application/octet-stream' }) => ({
       uri,
       name,
       type,
@@ -64,6 +91,7 @@ class SolutionForm extends FormData {
         'content-type': type,
       },
     }));
+    return [...fields, ...files];
   }
 }
 

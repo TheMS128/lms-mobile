@@ -1,22 +1,16 @@
 import { useMutation, useQueryClient } from '@tanstack/react-query';
-import { File } from 'expo-file-system';
-import { useEffect, useRef, useState } from 'react';
 import { uploadSolution, type LocalFile } from '@/api/upload';
+import { deleteCopy } from '@/files/usePickedFiles';
+import { useTransfer } from '@/files/useTransfer';
 
 /** Отправка решения с долей переданного. Уход с экрана её прерывает. */
 export function useSubmission(labId: number) {
   const queryClient = useQueryClient();
-  const [share, setShare] = useState(0);
-  const abort = useRef<AbortController>(undefined);
-  useEffect(() => () => abort.current?.abort(), []);
+  const { share, transfer } = useTransfer();
 
   const mutation = useMutation({
     networkMode: 'always',
-    mutationFn: (files: LocalFile[]) => {
-      setShare(0);
-      abort.current = new AbortController();
-      return uploadSolution(labId, files, { signal: abort.current.signal, onProgress: setShare });
-    },
+    mutationFn: (files: LocalFile[]) => transfer((options) => uploadSolution(labId, files, options)),
     onSuccess: (lab, files) => {
       queryClient.setQueryData(['lab', labId], lab);
       void queryClient.invalidateQueries({ queryKey: ['course', lab.subjectId] });
@@ -26,12 +20,4 @@ export function useSubmission(labId: number) {
     onError: () => void queryClient.invalidateQueries({ queryKey: ['lab', labId] }),
   });
   return { ...mutation, share };
-}
-
-/** Выбранный файл копируется во временный каталог, после отправки копия не нужна. */
-export function deleteCopy({ uri }: LocalFile) {
-  const file = new File(uri);
-  if (file.exists) {
-    file.delete();
-  }
 }

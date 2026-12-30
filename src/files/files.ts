@@ -15,11 +15,8 @@ export function sortFiles<T extends { name: string }>(files: T[], accept: string
   return { suitable: files.filter(suits), rejected: files.filter((file) => !suits(file)) };
 }
 
-/** Почему файлы нельзя отправить. */
-export function findProblem(files: LocalFile[]): string | undefined {
-  if (files.length === 0) {
-    return 'Добавьте хотя бы один файл.';
-  }
+/** Почему файлы нельзя отправить вместе. */
+export function findSizeProblem(files: LocalFile[]): string | undefined {
   const size = files.reduce((sum, file) => sum + file.size, 0);
   return size > MAX_SIZE ? `Файлы вместе занимают ${formatSize(size)}, а отправить можно не больше 100 МБ.` : undefined;
 }
@@ -29,6 +26,3 @@ export function formatSize(bytes: number) {
   // Округление вверх: файл чуть больше предела не должен выглядеть подходящим.
   return `${String(Math.ceil(value * 10) / 10).replace('.', ',')} ${unit}`;
 }
-
-/** @param now время сервера: часы телефона могут идти неверно */
-export const isOverdue = (deadline: string | null, now: number) => deadline !== null && now > Date.parse(deadline);
