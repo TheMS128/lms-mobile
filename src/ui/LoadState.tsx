@@ -1,11 +1,13 @@
-import type { UseQueryResult } from '@tanstack/react-query';
 import { ActivityIndicator, StyleSheet, Text, View } from 'react-native';
 import { describeError } from '@/api/client';
 import { Button, textStyles } from './controls';
 import { colors } from './theme';
 
+/** Состояние загрузки одного запроса или нескольких вместе. */
+export type Loading = { error: Error | null; isFetching: boolean; refetch: () => Promise<unknown> };
+
 /** Экран, пока данных нет: загрузка или ошибка с повтором. */
-export function LoadState({ query: { error, isFetching, refetch } }: { query: UseQueryResult<unknown> }) {
+export function LoadState({ query: { error, isFetching, refetch } }: { query: Loading }) {
   return (
     <View style={styles.center}>
       {error && !isFetching ? (

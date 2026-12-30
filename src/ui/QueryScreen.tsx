@@ -1,13 +1,12 @@
-import type { UseQueryResult } from '@tanstack/react-query';
 import { useFocusEffect } from 'expo-router';
 import { useCallback, useRef, useState, type ReactNode } from 'react';
 import { RefreshControl, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { describeError } from '@/api/client';
 import { Button, textStyles } from './controls';
-import { LoadState } from './LoadState';
+import { LoadState, type Loading } from './LoadState';
 import { colors } from './theme';
 
-type Props<T> = { query: UseQueryResult<T>; children: (data: T) => ReactNode };
+type Props<T> = { query: Loading & { data: T | undefined }; children: (data: T) => ReactNode };
 
 /** Экран с данными сервера: загрузка, ошибка с повтором, обновление при открытии и жестом вниз (п. 4.2.10 ТЗ). */
 export function QueryScreen<T>({ query, children }: Props<T>) {
