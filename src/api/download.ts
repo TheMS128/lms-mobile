@@ -1,0 +1,56 @@
+import { Directory, File, Paths } from 'expo-file-system';
+import * as Sharing from 'expo-sharing';
+import { ApiError } from 'lms-client';
+import { API_URL } from '@/config';
+import { authHeaders, reportUnauthorized } from './client';
+
+/** Сколько ждать, если передача не продвигается (п. 4.4.3 ТЗ). */
+const STALL_TIMEOUT = 30_000;
+
+export const lectureFilePath = (lectureId: number, fileId: number) =>
+  `/subjects/download-lecture?id=${lectureId}&fileId=${fileId}`;
+
+/**
+ * Скачивает файл во временный каталог и передаёт его другому приложению.
+ *
+ * @param onProgress доля от 0 до 1 или null, если сервер не сообщил размер
+ */
+export async function downloadAndShare(path: string, name: string, onProgress: (share: number | null) => void) {
+  const abort = new AbortController();
+  const stop = () => abort.abort();
+  let timer = setTimeout(stop, STALL_TIMEOUT);
+  const headers = authHeaders();
+
+  // Прежние скачанные файлы больше не нужны: их уже передали другому приложению.
+  const folder = new Directory(Paths.cache, 'downloads');
+  if (folder.exists) {
+    folder.delete();
+  }
+  folder.create({ intermediates: true });
+
+  let file: File;
+  try {
+    file = await File.downloadFileAsync(API_URL + path, new File(folder, safeName(name)), {
+      headers,
+      signal: abort.signal,
+      onProgress: ({ bytesWritten, totalBytes }) => {
+        clearTimeout(timer);
+        timer = setTimeout(stop, STALL_TIMEOUT);
+        onProgress(totalBytes > 0 ? bytesWritten / totalBytes : null);
+      },
+    });
+  } catch (error) {
+    // Код ответа библиотека сообщает только в тексте ошибки.
+    const status = Number(/status:? (\d{3})/i.exec(String(error))?.[1]);
+    if (status === 401) {
+      reportUnauthorized(headers.Authorization);
+    }
+    throw status ? new ApiError(status) : error;
+  } finally {
+    clearTimeout(timer);
+  }
+  await Sharing.shareAsync(file.uri, { dialogTitle: name });
+}
+
+/** Имя приходит с сервера, поэтому разделители каталогов в нём недопустимы. */
+const safeName = (name: string) => name.replace(/[\\/:*?"<>|%#\u0000-\u001f]/g, '_').replace(/^\.+/, '_') || 'file';

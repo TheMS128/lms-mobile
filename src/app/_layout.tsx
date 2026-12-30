@@ -1,0 +1,62 @@
+import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
+import { SplashScreen, Stack } from 'expo-router';
+import { StatusBar } from 'expo-status-bar';
+import { ApiError, LmsProvider } from 'lms-client';
+import { useEffect } from 'react';
+import { api } from '@/api/client';
+import { AuthProvider, useAuth } from '@/api/session';
+import { colors } from '@/ui/theme';
+
+void SplashScreen.preventAutoHideAsync();
+
+const queryClient = new QueryClient({
+  defaultOptions: {
+    queries: {
+      // Отказ сервера повтор не исправит. При сбое сети хватит одной попытки: дальше есть кнопка «Повторить».
+      retry: (count, error) => count < 1 && error instanceof ApiError && error.status >= 500,
+      networkMode: 'always',
+    },
+  },
+});
+
+export default function RootLayout() {
+  return (
+    <QueryClientProvider client={queryClient}>
+      <LmsProvider value={api}>
+        <AuthProvider>
+          <StatusBar style="dark" />
+          <Screens />
+        </AuthProvider>
+      </LmsProvider>
+    </QueryClientProvider>
+  );
+}
+
+function Screens() {
+  const { status } = useAuth();
+  const loading = status === 'loading';
+
+  useEffect(() => {
+    if (!loading) {
+      SplashScreen.hide();
+    }
+  }, [loading]);
+
+  // До чтения токена неизвестно, какой экран открывать.
+  if (loading) {
+    return null;
+  }
+  return (
+    <Stack screenOptions={{ headerTintColor: colors.primary, contentStyle: { backgroundColor: colors.background } }}>
+      <Stack.Protected guard={status === 'signedIn'}>
+        <Stack.Screen name="(tabs)" options={{ headerShown: false }} />
+        <Stack.Screen name="subject/[id]" options={{ title: 'Предмет' }} />
+      </Stack.Protected>
+      <Stack.Protected guard={status === 'signedOut'}>
+        <Stack.Screen name="sign-in" options={{ headerShown: false }} />
+      </Stack.Protected>
+      <Stack.Screen name="help/index" options={{ title: 'Справка' }} />
+      <Stack.Screen name="help/[chapter]" options={{ title: 'Справка' }} />
+    </Stack>
+  );
+}
