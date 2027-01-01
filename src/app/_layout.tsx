@@ -1,23 +1,14 @@
-import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
+import { QueryClientProvider } from '@tanstack/react-query';
 import { SplashScreen, Stack } from 'expo-router';
 import { StatusBar } from 'expo-status-bar';
-import { ApiError, LmsProvider } from 'lms-client';
+import { LmsProvider } from 'lms-client';
 import { useEffect } from 'react';
 import { api } from '@/api/client';
+import { queryClient } from '@/api/queryClient';
 import { AuthProvider, useAuth } from '@/api/session';
 import { colors } from '@/ui/theme';
 
 void SplashScreen.preventAutoHideAsync();
-
-const queryClient = new QueryClient({
-  defaultOptions: {
-    queries: {
-      // Отказ сервера повтор не исправит. При сбое сети хватит одной попытки: дальше есть кнопка «Повторить».
-      retry: (count, error) => count < 1 && error instanceof ApiError && error.status >= 500,
-      networkMode: 'always',
-    },
-  },
-});
 
 export default function RootLayout() {
   return (
