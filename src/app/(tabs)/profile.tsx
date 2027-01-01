@@ -4,6 +4,7 @@ import { Text } from 'react-native';
 import { useAuth } from '@/api/session';
 import { Button, Card, textStyles } from '@/ui/controls';
 import { QueryScreen } from '@/ui/QueryScreen';
+import { version } from '../../../package.json';
 
 const ROLES: Record<Session['role'], string> = {
   ROLE_STUDENT: 'Студент',
@@ -38,6 +39,7 @@ export default function Profile() {
               void signOut();
             }}
           />
+          <Text style={textStyles.note}>Версия приложения: {version}</Text>
         </>
       )}
     </QueryScreen>

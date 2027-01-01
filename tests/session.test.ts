@@ -1,6 +1,7 @@
 import { screen } from 'expo-router/testing-library';
 import * as SecureStore from 'expo-secure-store';
 import type { Session } from 'lms-client';
+import { version } from '../package.json';
 import { openApp, press, type } from './app';
 import { refuse, reply, sent, session, setOnline } from './server';
 
@@ -63,6 +64,7 @@ test('выход стирает токен, даже если связи нет'
   await press(/Профиль/);
 
   expect(await screen.findByText('Группа: ПРИ-123')).toBeOnTheScreen();
+  expect(screen.getByText(`Версия приложения: ${version}`)).toBeOnTheScreen();
   setOnline(false);
   await press('Выйти');
   expect(await screen.findByLabelText('Пароль')).toBeOnTheScreen();
