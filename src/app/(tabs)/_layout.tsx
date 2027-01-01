@@ -34,6 +34,17 @@ export default function TabsLayout() {
         name="reports"
         options={{ title: 'Отчёты', tabBarIcon: icon('assessment'), href: role === 'ROLE_ADMIN' ? undefined : null }}
       />
+      <Tabs.Screen
+        name="records"
+        options={{
+          title: 'Учётные данные',
+          // Полное название не помещается в нижнее меню.
+          tabBarLabel: 'Данные',
+          tabBarAccessibilityLabel: 'Учётные данные',
+          tabBarIcon: icon('group'),
+          href: role === 'ROLE_ADMIN' ? undefined : null,
+        }}
+      />
       <Tabs.Screen name="guide" options={{ title: 'Справка', tabBarIcon: icon('help-outline') }} />
       <Tabs.Screen name="profile" options={{ title: 'Профиль', tabBarIcon: icon('person-outline') }} />
     </Tabs>

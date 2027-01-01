@@ -28,7 +28,7 @@ npm test        # модульные тесты
 с веб-версией. Она ставится архивом из релиза. Чтобы обновить её, поставьте архив новой версии:
 
 ```bash
-npm install https://github.com/TheMS128/lms-client/releases/download/v0.5.0/lms-client-0.5.0.tgz
+npm install https://github.com/TheMS128/lms-client/releases/download/v0.9.0/lms-client-0.9.0.tgz
 ```
 
 ## Структура
@@ -43,5 +43,6 @@ npm install https://github.com/TheMS128/lms-client/releases/download/v0.5.0/lms-
 | `src/testing` | прохождение теста |
 | `src/lab` | сдача практической работы |
 | `src/review` | проверка решений преподавателем |
+| `src/records` | пользователи, группы и реестр предметов администратора |
 | `src/help` | руководство пользователя в Markdown |
 | `src/ui` | общие компоненты и цвета |
