@@ -23,16 +23,10 @@ export async function downloadAndShare(path: string, name: string, onProgress: (
   let timer = setTimeout(stop, STALL_TIMEOUT);
   const headers = authHeaders();
 
-  // Прежние скачанные файлы больше не нужны: их уже передали другому приложению.
-  const folder = new Directory(Paths.cache, 'downloads');
-  if (folder.exists) {
-    folder.delete();
-  }
-  folder.create({ intermediates: true });
-
+  const target = emptyTarget(name);
   let file: File;
   try {
-    file = await File.downloadFileAsync(API_URL + path, new File(folder, safeName(name)), {
+    file = await File.downloadFileAsync(API_URL + path, target, {
       headers,
       signal: abort.signal,
       onProgress: ({ bytesWritten, totalBytes }) => {
@@ -52,6 +46,23 @@ export async function downloadAndShare(path: string, name: string, onProgress: (
     clearTimeout(timer);
   }
   await Sharing.shareAsync(file.uri, { dialogTitle: name });
+}
+
+/** Сохраняет полученные данные во временный каталог и передаёт файл другому приложению. */
+export async function shareData(name: string, data: ArrayBuffer) {
+  const file = emptyTarget(name);
+  await file.write(data);
+  await Sharing.shareAsync(file.uri, { dialogTitle: name });
+}
+
+/** Место для файла во временном каталоге. Прежние файлы больше не нужны: их уже передали другому приложению. */
+function emptyTarget(name: string) {
+  const folder = new Directory(Paths.cache, 'downloads');
+  if (folder.exists) {
+    folder.delete();
+  }
+  folder.create({ intermediates: true });
+  return new File(folder, safeName(name));
 }
 
 /** Имя приходит с сервера, поэтому разделители каталогов в нём недопустимы. */
