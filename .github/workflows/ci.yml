@@ -48,8 +48,27 @@ jobs:
           java-version: 17
           cache: gradle
       - name: Сборка для телефонов и эмулятора
-        run: ./gradlew :app:assembleRelease -PreactNativeArchitectures=arm64-v8a,x86_64 --no-daemon
         working-directory: android
+        env:
+          KEYSTORE_BASE64: ${{ secrets.KEYSTORE_BASE64 }}
+          KEYSTORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
+        run: |
+          signing=()
+          if [ -n "$KEYSTORE_BASE64" ]; then
+            base64 --decode <<< "$KEYSTORE_BASE64" > "$RUNNER_TEMP/lms-mobile.p12"
+            signing=(
+              "-Pandroid.injected.signing.store.file=$RUNNER_TEMP/lms-mobile.p12"
+              "-Pandroid.injected.signing.store.password=$KEYSTORE_PASSWORD"
+              "-Pandroid.injected.signing.key.alias=lms-mobile"
+              "-Pandroid.injected.signing.key.password=$KEYSTORE_PASSWORD"
+            )
+          elif [ "$GITHUB_REF_TYPE" = tag ]; then
+            echo '::error::Для релиза нужен ключ подписи: секреты KEYSTORE_BASE64 и KEYSTORE_PASSWORD.'
+            exit 1
+          else
+            echo '::warning::Ключ подписи не задан, пакет подписан отладочным ключом.'
+          fi
+          ./gradlew :app:assembleRelease -PreactNativeArchitectures=arm64-v8a,x86_64 --no-daemon "${signing[@]}"
       - uses: actions/upload-artifact@v7
         with:
           name: lms-mobile-apk
