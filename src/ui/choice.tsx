@@ -28,7 +28,11 @@ export function Choice({ kind, label, checked, disabled = false, onPress }: Choi
       onPress={onPress}
       style={({ pressed }) => [styles.choice, (disabled || pressed) && styles.inactive]}
     >
-      <MaterialIcons name={ICONS[kind][checked ? 'on' : 'off']} size={24} color={checked ? colors.primary : colors.muted} />
+      <MaterialIcons
+        name={ICONS[kind][checked ? 'on' : 'off']}
+        size={24}
+        color={checked ? colors.primary : colors.muted}
+      />
       <Text style={[textStyles.body, styles.text]}>{label}</Text>
     </Pressable>
   );
@@ -45,7 +49,11 @@ export function Mark({ kind, label, checked, disabled = false, onPress }: Choice
       onPress={onPress}
       style={({ pressed }) => [styles.mark, (disabled || pressed) && styles.inactive]}
     >
-      <MaterialIcons name={ICONS[kind][checked ? 'on' : 'off']} size={24} color={checked ? colors.primary : colors.muted} />
+      <MaterialIcons
+        name={ICONS[kind][checked ? 'on' : 'off']}
+        size={24}
+        color={checked ? colors.primary : colors.muted}
+      />
     </Pressable>
   );
 }

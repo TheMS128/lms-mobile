@@ -55,9 +55,7 @@ export function findQuestionProblem({ text, points }: QuestionValues) {
   if (!text?.trim()) {
     return 'Введите текст вопроса.';
   }
-  return parseWhole(points, MAX_POINTS) === undefined
-    ? `Баллы — целое число от 1 до ${MAX_POINTS}.`
-    : undefined;
+  return parseWhole(points, MAX_POINTS) === undefined ? `Баллы — целое число от 1 до ${MAX_POINTS}.` : undefined;
 }
 
 export const toQuestionForm = (values: QuestionValues): QuestionForm => ({

@@ -25,7 +25,8 @@ export function usePickedFiles(accept?: string) {
         size: size ?? new File(uri).size,
         type: mimeType,
       }));
-      const { suitable, rejected } = accept === undefined ? { suitable: picked, rejected: [] } : sortFiles(picked, accept);
+      const { suitable, rejected } =
+        accept === undefined ? { suitable: picked, rejected: [] } : sortFiles(picked, accept);
       rejected.forEach(deleteCopy);
       setFiles((current) => [...current, ...suitable]);
       setProblem(

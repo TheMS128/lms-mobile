@@ -131,7 +131,12 @@ export const attempt = (change: Partial<Attempt> = {}): Attempt => ({
   title: 'Нормальные формы',
   secondsLeft: null,
   questions: [
-    question(1, { options: [{ id: 'a', text: 'Первая' }, { id: 'b', text: 'Вторая' }] }),
+    question(1, {
+      options: [
+        { id: 'a', text: 'Первая' },
+        { id: 'b', text: 'Вторая' },
+      ],
+    }),
     question(2, { type: 'SHORT_ANSWER' }),
   ],
   ...change,

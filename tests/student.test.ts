@@ -12,7 +12,15 @@ beforeEach(() => session('ROLE_STUDENT'));
 
 test('из сроков открывается работа, из списка — предмет', async () => {
   reply<Deadline[]>('GET /api/deadlines', [
-    { id: 5, kind: 'LAB', title: 'Запросы', subjectId: 1, subjectTitle: 'Базы данных', deadline: inDays(2), mandatory: true },
+    {
+      id: 5,
+      kind: 'LAB',
+      title: 'Запросы',
+      subjectId: 1,
+      subjectTitle: 'Базы данных',
+      deadline: inDays(2),
+      mandatory: true,
+    },
   ]);
   reply('GET /api/subjects', [{ ...subjectCard, grade: { score: 40, finalGrade: null, missingWorks: [] } }]);
   reply('GET /api/subjects/1', course({ grade: { score: 40, finalGrade: null, missingWorks: ['Запросы'] } }));
@@ -49,7 +57,12 @@ test('решение уходит с выбранными файлами и по
 
   expect(await screen.findByText('Решение отправлено.')).toBeOnTheScreen();
   expect(screen.getByText('Версия 1')).toBeOnTheScreen();
-  expect(sent(SUBMISSIONS)).toEqual([[['files', 'a.pdf'], ['files', 'b.docx']]]);
+  expect(sent(SUBMISSIONS)).toEqual([
+    [
+      ['files', 'a.pdf'],
+      ['files', 'b.docx'],
+    ],
+  ]);
 });
 
 test('больше 100 МБ не отправляется', async () => {
@@ -80,7 +93,10 @@ test('после срока решение отправляется только
 });
 
 test('оценённая работа без разрешения новых версий показывает балл, но не отправку', async () => {
-  reply('GET /api/labs/5', lab({ canSubmit: false, score: 8, versions: [version(1, { score: 8, teacherComment: 'Хорошо' })] }));
+  reply(
+    'GET /api/labs/5',
+    lab({ canSubmit: false, score: 8, versions: [version(1, { score: 8, teacherComment: 'Хорошо' })] }),
+  );
   await openApp({ url: '/lab/5' });
 
   expect(await screen.findByText('Работа оценена, новую версию отправить нельзя.')).toBeOnTheScreen();

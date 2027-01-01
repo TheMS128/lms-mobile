@@ -1,7 +1,13 @@
 import type { Answer } from 'lms-client';
 import { createDrafts, type DraftStorage } from './drafts';
 
-const answer = (answerId: number, text: string): Answer => ({ answerId, text, selectedOptionIds: [], pairs: {}, gaps: [] });
+const answer = (answerId: number, text: string): Answer => ({
+  answerId,
+  text,
+  selectedOptionIds: [],
+  pairs: {},
+  gaps: [],
+});
 
 /** Хранилище, которое переживает «перезапуск»: для него черновики создаются заново. */
 function memory(content: string | null = null) {

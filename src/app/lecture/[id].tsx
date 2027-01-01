@@ -17,9 +17,7 @@ export default function EditLecture() {
   };
   return (
     <QueryScreen query={query}>
-      {(loaded) => (
-        <LectureForm subjectId={loaded.subjectId} sections={course.data?.sections ?? []} lecture={loaded} />
-      )}
+      {(loaded) => <LectureForm subjectId={loaded.subjectId} sections={course.data?.sections ?? []} lecture={loaded} />}
     </QueryScreen>
   );
 }

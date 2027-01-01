@@ -32,7 +32,12 @@ export function FailingCard({ statistics: { students, failingStudents, failingPe
   return (
     <Card>
       <Heading>Неуспевающие</Heading>
-      <Meter label={`${failingStudents} из ${students}`} value={`${failingPercent} %`} part={failingStudents} total={students} />
+      <Meter
+        label={`${failingStudents} из ${students}`}
+        value={`${failingPercent} %`}
+        part={failingStudents}
+        total={students}
+      />
       <Text style={textStyles.note}>Текущий балл этих студентов пока соответствует неудовлетворительной оценке.</Text>
     </Card>
   );

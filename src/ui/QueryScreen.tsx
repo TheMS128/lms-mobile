@@ -1,5 +1,5 @@
 import { useFocusEffect } from 'expo-router';
-import { useCallback, useEffectEvent, useRef, useState, type ReactNode } from 'react';
+import { useCallback, useEffect, useRef, useState, type ReactNode } from 'react';
 import { RefreshControl, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { describeError } from '@/api/client';
 import { Button, textStyles } from './controls';
@@ -16,11 +16,14 @@ export function QueryScreen<T>({ query, children }: Props<T>) {
   // Первый показ загружает сам запрос, обновлять нужно возвращение на экран.
   const opened = useRef(false);
   // Экран может передавать новую функцию при каждой отрисовке, обновлять данные из-за этого нельзя.
-  const refresh = useEffectEvent(() => void refetch());
+  const latest = useRef(refetch);
+  useEffect(() => {
+    latest.current = refetch;
+  }, [refetch]);
   useFocusEffect(
     useCallback(() => {
       if (opened.current) {
-        refresh();
+        void latest.current();
       }
       opened.current = true;
     }, []),

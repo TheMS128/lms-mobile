@@ -36,14 +36,27 @@ test('лекция без файла не сохраняется, с файло�
   await press('Создать лекцию');
   expect(await screen.findByText('Выйти')).toBeOnTheScreen();
   expect(sent(route)[0]).toEqual(
-    expect.arrayContaining([['title', 'Ключи'], ['published', 'true'], ['files', 'keys.pdf']]),
+    expect.arrayContaining([
+      ['title', 'Ключи'],
+      ['published', 'true'],
+      ['files', 'keys.pdf'],
+    ]),
   );
 });
 
 test('тест с попытками не удаляется, причина показана', async () => {
   reply<TestSettings>('GET /api/tests/7/settings', {
-    id: 7, title: 'Нормальные формы', subjectId: 1, sectionId: 1, published: false, mandatory: true,
-    deadline: null, timeLimitMinutes: null, maxAttempts: null, problems: [], questions: [],
+    id: 7,
+    title: 'Нормальные формы',
+    subjectId: 1,
+    sectionId: 1,
+    published: false,
+    mandatory: true,
+    deadline: null,
+    timeLimitMinutes: null,
+    maxAttempts: null,
+    problems: [],
+    questions: [],
   });
   refuse('DELETE /api/tests/7', 409, 'Тест уже проходили, его можно скрыть.');
   await openApp({ url: '/test/7/edit?subjectId=1' });
@@ -82,7 +95,15 @@ test('предмет публикуется сразу, а скрывается 
 test('группы предмета сохраняются списком', async () => {
   const route = 'PUT /api/subjects/1/groups';
   reply('GET /api/subjects/1/access', access());
-  reply(route, access({ groups: [{ id: 1, name: 'ПРИ-123', enrolled: false }, { id: 2, name: 'ПРИ-223', enrolled: true }] }));
+  reply(
+    route,
+    access({
+      groups: [
+        { id: 1, name: 'ПРИ-123', enrolled: false },
+        { id: 2, name: 'ПРИ-223', enrolled: true },
+      ],
+    }),
+  );
   await openApp({ url: '/subject-access/1' });
   await press('ПРИ-123', 'checkbox');
   await press('ПРИ-223', 'checkbox');

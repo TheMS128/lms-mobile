@@ -27,7 +27,8 @@ export function PickList({ options, selected, searchLabel, empty, disabled, onCh
   const found = findByWords(ordered, search, ({ text }) => text);
   const names = options.filter(({ id }) => marked.has(id)).map(({ name }) => name);
 
-  const toggle = (id: string) => onChange(marked.has(id) ? selected.filter((other) => other !== id) : [...selected, id]);
+  const toggle = (id: string) =>
+    onChange(marked.has(id) ? selected.filter((other) => other !== id) : [...selected, id]);
 
   if (options.length === 0) {
     return <Text style={textStyles.body}>{empty}</Text>;

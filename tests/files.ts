@@ -19,24 +19,31 @@ const join = (parts: (string | { uri: string })[]) =>
 export class File {
   uri: string;
   size = 10;
+
   constructor(...parts: (string | { uri: string })[]) {
     this.uri = join(parts);
   }
+
   get exists() {
     return storage.has(this.uri);
   }
+
   textSync() {
     return storage.get(this.uri) ?? '';
   }
+
   writeSync(text: string) {
     storage.set(this.uri, text);
   }
+
   async write(data: ArrayBuffer) {
     storage.set(this.uri, `${data.byteLength}`);
   }
+
   delete() {
     storage.delete(this.uri);
   }
+
   static async downloadFileAsync(url: string, target: File) {
     storage.set(target.uri, url);
     return target;
@@ -46,10 +53,13 @@ export class File {
 export class Directory {
   uri: string;
   exists = false;
+
   constructor(...parts: (string | { uri: string })[]) {
     this.uri = join(parts);
   }
+
   create() {}
+
   delete() {}
 }
 

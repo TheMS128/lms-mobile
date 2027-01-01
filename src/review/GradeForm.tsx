@@ -54,9 +54,7 @@ export function GradeForm({ labId, maxScore, version }: Props) {
       />
       <View accessibilityLiveRegion="polite">
         {invalid && (
-          <Text style={textStyles.error}>
-            Введите балл от 0 до {maxScore}, не больше одного знака после запятой.
-          </Text>
+          <Text style={textStyles.error}>Введите балл от 0 до {maxScore}, не больше одного знака после запятой.</Text>
         )}
         {action.error && <Text style={textStyles.error}>Оценка не сохранена. {describeError(action.error)}</Text>}
         {action.isSuccess && <Text style={styles.saved}>Оценка сохранена.</Text>}

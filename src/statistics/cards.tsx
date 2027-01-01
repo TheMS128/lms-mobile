@@ -48,7 +48,13 @@ export function GroupCard({ statistics: { score, groupAverage } }: Props) {
     <Card>
       <Heading>Сравнение с группой</Heading>
       <Meter label="Ваш балл" value={formatScore(score)} part={score} total={MAX_SCORE} />
-      <Meter label="Средний балл группы" value={formatScore(groupAverage)} part={groupAverage} total={MAX_SCORE} muted />
+      <Meter
+        label="Средний балл группы"
+        value={formatScore(groupAverage)}
+        part={groupAverage}
+        total={MAX_SCORE}
+        muted
+      />
       <Text style={textStyles.note}>Среднее считается по всей группе, включая вас.</Text>
     </Card>
   );

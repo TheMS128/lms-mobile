@@ -66,4 +66,5 @@ function emptyTarget(name: string) {
 }
 
 /** Имя приходит с сервера, поэтому разделители каталогов в нём недопустимы. */
+// eslint-disable-next-line no-control-regex -- управляющие символы в имени файла тоже недопустимы
 const safeName = (name: string) => name.replace(/[\\/:*?"<>|%#\u0000-\u001f]/g, '_').replace(/^\.+/, '_') || 'file';

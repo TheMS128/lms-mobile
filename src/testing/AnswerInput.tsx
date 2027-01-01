@@ -128,7 +128,12 @@ function Ordering({ question, answer, disabled, onChange }: Props) {
       <Text style={[textStyles.body, styles.orderedText]}>
         {index + 1}. {texts.get(id)}
       </Text>
-      <Arrow title="↑" label={`Поднять: ${texts.get(id)}`} disabled={disabled || index === 0} onPress={() => swap(index, index - 1)} />
+      <Arrow
+        title="↑"
+        label={`Поднять: ${texts.get(id)}`}
+        disabled={disabled || index === 0}
+        onPress={() => swap(index, index - 1)}
+      />
       <Arrow
         title="↓"
         label={`Опустить: ${texts.get(id)}`}

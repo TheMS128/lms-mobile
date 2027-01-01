@@ -16,11 +16,7 @@ export const uploadSolution = (labId: number, files: LocalFile[], options: Trans
 /** Новый материал создаётся в предмете, а с id меняется существующий. */
 type Target = { subjectId: number; id?: number };
 
-export const uploadLecture = (
-  { subjectId, id }: Target,
-  form: UploadForm,
-  options: TransferOptions,
-) =>
+export const uploadLecture = ({ subjectId, id }: Target, form: UploadForm, options: TransferOptions) =>
   id === undefined
     ? upload<Lecture>('POST', `/api/subjects/${subjectId}/lectures`, form, options)
     : upload<Lecture>('PUT', `/api/lectures/${id}`, form, options);

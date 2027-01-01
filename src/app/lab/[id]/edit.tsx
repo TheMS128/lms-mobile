@@ -17,9 +17,7 @@ export default function EditLab() {
   };
   return (
     <QueryScreen query={query}>
-      {(loaded) => (
-        <LabForm subjectId={loaded.subjectId} sections={course.data?.sections ?? []} lab={loaded} />
-      )}
+      {(loaded) => <LabForm subjectId={loaded.subjectId} sections={course.data?.sections ?? []} lab={loaded} />}
     </QueryScreen>
   );
 }

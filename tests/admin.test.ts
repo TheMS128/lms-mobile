@@ -6,8 +6,14 @@ import { refuse, reply, sent, session } from './server';
 
 const student = account();
 const subject: SubjectRecord = {
-  id: 1, title: 'Базы данных', description: null, subjectType: 'STANDARD', assessmentType: 'EXAM',
-  published: false, teachers: [], groups: [],
+  id: 1,
+  title: 'Базы данных',
+  description: null,
+  subjectType: 'STANDARD',
+  assessmentType: 'EXAM',
+  published: false,
+  teachers: [],
+  groups: [],
 };
 
 beforeEach(() => {
@@ -45,8 +51,13 @@ test('новому студенту нужен пароль, группа выб
   await waitFor(() =>
     expect(sent(route)).toEqual([
       {
-        role: 'ROLE_STUDENT', fullName: 'Петров Пётр', email: 'petrov@test.com', password: 'secret-12',
-        description: null, groupId: 1, subjectIds: null,
+        role: 'ROLE_STUDENT',
+        fullName: 'Петров Пётр',
+        email: 'petrov@test.com',
+        password: 'secret-12',
+        description: null,
+        groupId: 1,
+        subjectIds: null,
       },
     ]),
   );

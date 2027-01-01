@@ -1,4 +1,4 @@
-import { useCallback, useState } from 'react';
+import { useState } from 'react';
 import type { Loading } from '@/ui/LoadState';
 
 type Source = Loading & { isSuccess: boolean; isFetchedAfterMount: boolean };
@@ -21,10 +21,6 @@ export function useFormQuery<T>(record: (Source & { data: T | undefined }) | und
     data: loaded,
     error: sources.find(({ error }) => error)?.error ?? null,
     isFetching: sources.some(({ isFetching }) => isFetching),
-    refetch: useCallback(
-      () => Promise.all(sources.map(({ refetch }) => refetch())),
-      // Сами функции запросов постоянны, а массив каждый раз новый.
-      sources.map(({ refetch }) => refetch),
-    ),
+    refetch: () => Promise.all(sources.map(({ refetch }) => refetch())),
   };
 }
