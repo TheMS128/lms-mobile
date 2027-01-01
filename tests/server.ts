@@ -82,8 +82,11 @@ export class ServerRequest {
     this.method = method;
     this.url = url;
   }
+
   setRequestHeader() {}
+
   abort() {}
+
   send(form: { getParts(): Part[] }) {
     const parts = form.getParts().map(({ fieldName, string, name }) => [fieldName, string ?? name]);
     setTimeout(() => {

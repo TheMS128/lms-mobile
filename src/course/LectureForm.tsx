@@ -49,7 +49,14 @@ export function LectureForm({ subjectId, sections, lecture }: Props) {
 
   return (
     <View style={styles.form}>
-      <Field label="Название" value={title} onChangeText={setTitle} editable={!busy} maxLength={255} autoComplete="off" />
+      <Field
+        label="Название"
+        value={title}
+        onChangeText={setTitle}
+        editable={!busy}
+        maxLength={255}
+        autoComplete="off"
+      />
       <SectionSelect
         sections={sections}
         selected={sectionId}

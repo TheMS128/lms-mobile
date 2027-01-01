@@ -19,20 +19,26 @@ class FakeRequest {
   constructor() {
     FakeRequest.last = this;
   }
+
   target = '';
+
   open(method: string, url: string) {
     this.target = `${method} ${new URL(url).pathname}`;
   }
+
   setRequestHeader(name: string, value: string) {
     this.headers[name] = value;
   }
+
   send(form: { getParts(): Part[] }) {
     this.parts = form.getParts();
   }
+
   abort() {
     this.onabort?.();
     this.onloadend?.();
   }
+
   answer(status: number, body: string) {
     this.status = status;
     this.responseText = body;
@@ -67,13 +73,15 @@ test('имя файла уходит без кодирования, ответ �
   await expect(result).resolves.toEqual({ id: 5 });
   expect(onProgress).toHaveBeenCalledWith(0.25);
   expect(request.headers.Authorization).toBe('Bearer t');
-  expect(request.parts[0]?.headers['content-disposition']).toBe(
-    'form-data; name="files"; filename="Отчёт _1_.docx"',
-  );
+  expect(request.parts[0]?.headers['content-disposition']).toBe('form-data; name="files"; filename="Отчёт _1_.docx"');
 });
 
 test('лекция уходит с полями и файлами: новая в предмет, существующая по своему адресу', () => {
-  const fields: [string, string][] = [['title', 'Индексы'], ['removedFileIds', '3'], ['removedFileIds', '4']];
+  const fields: [string, string][] = [
+    ['title', 'Индексы'],
+    ['removedFileIds', '3'],
+    ['removedFileIds', '4'],
+  ];
   const options = { signal: new AbortController().signal, onProgress: jest.fn() };
 
   void uploadLecture({ subjectId: 7 }, { fields, files }, options).catch(() => {});

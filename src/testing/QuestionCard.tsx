@@ -25,9 +25,7 @@ export const QuestionCard = memo(function QuestionCard({ number, question, answe
       <Text accessibilityRole="header" style={textStyles.title}>
         {number}. {question.text}
       </Text>
-      <Text style={textStyles.note}>
-        {[`${question.points} б.`, HINTS[question.type]].filter(Boolean).join(' · ')}
-      </Text>
+      <Text style={textStyles.note}>{[`${question.points} б.`, HINTS[question.type]].filter(Boolean).join(' · ')}</Text>
       <AnswerInput
         question={question}
         answer={answer}

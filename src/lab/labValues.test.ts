@@ -41,7 +41,7 @@ test('сохранённая работа возвращается на серв
     published: true,
     files: [{ id: 1, name: 'a.pdf' }],
   };
-  const { id: _, subjectId, files, ...form } = lab;
+  const { id, subjectId, files, ...form } = lab;
 
   expect(toLabForm(initialValues(lab), [1])).toEqual({ ...form, removedFileIds: [1] });
 });

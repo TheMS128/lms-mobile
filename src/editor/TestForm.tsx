@@ -22,8 +22,7 @@ export function NewTestForm({ subjectId, sections }: Props) {
       sections={sections}
       saving={saving}
       onSaved={
-        created &&
-        (() => router.replace({ pathname: '/test/[id]/edit', params: { id: created.id, subjectId } }))
+        created && (() => router.replace({ pathname: '/test/[id]/edit', params: { id: created.id, subjectId } }))
       }
     />
   );
@@ -158,7 +157,10 @@ function Questions({ test: { id, subjectId, published, questions } }: { test: Te
           title={`${index + 1}. ${question.text}`}
           note={`${QUESTION_TYPES[question.type]} · ${question.points} б.`}
           onPress={() =>
-            router.push({ pathname: '/test/[id]/question/[question]', params: { id, question: question.id, subjectId } })
+            router.push({
+              pathname: '/test/[id]/question/[question]',
+              params: { id, question: question.id, subjectId },
+            })
           }
         />
       ))}

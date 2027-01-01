@@ -39,7 +39,12 @@ const subject: SubjectRecord = {
 };
 
 test('группу передаёт только студент, предметы — только преподаватель', () => {
-  const values = { ...accountValues('ROLE_STUDENT'), fullName: ' Иванова Анна ', groupId: '5', subjectIds: ['10', '9'] };
+  const values = {
+    ...accountValues('ROLE_STUDENT'),
+    fullName: ' Иванова Анна ',
+    groupId: '5',
+    subjectIds: ['10', '9'],
+  };
 
   expect(toAccountForm(values)).toMatchObject({ fullName: 'Иванова Анна', groupId: 5, subjectIds: null });
   expect(toAccountForm({ ...values, role: 'ROLE_TEACHER' })).toMatchObject({ groupId: null, subjectIds: [9, 10] });
@@ -74,7 +79,12 @@ test('предмет сохраняет связи, а экзамен — тол
   const values = subjectValues(subject);
 
   expect(toSubjectForm(values)).toEqual({
-    title: 'Сети', description: null, subjectType: 'STANDARD', assessmentType: 'EXAM', teacherIds: ['t-1'], groupIds: [5],
+    title: 'Сети',
+    description: null,
+    subjectType: 'STANDARD',
+    assessmentType: 'EXAM',
+    teacherIds: ['t-1'],
+    groupIds: [5],
   });
   expect(changeSubjectType(values, 'PRACTICE')).toEqual({ subjectType: 'PRACTICE', assessmentType: 'DIFF_CREDIT' });
   expect(changeSubjectType({ ...values, assessmentType: 'CREDIT' }, 'PRACTICE').assessmentType).toBe('CREDIT');

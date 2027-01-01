@@ -34,7 +34,9 @@ export function createDrafts(storage: DraftStorage) {
     },
     /** Сервер принял ответы. Изменённые за время отправки остаются в черновиках. */
     delivered(answers: Answer[]) {
-      answers.filter((answer) => unsent.get(answer.answerId) === answer).forEach(({ answerId }) => unsent.delete(answerId));
+      answers
+        .filter((answer) => unsent.get(answer.answerId) === answer)
+        .forEach(({ answerId }) => unsent.delete(answerId));
       store();
     },
     clear() {

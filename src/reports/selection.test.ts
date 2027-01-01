@@ -3,7 +3,12 @@ import { describePerson, findProblem, requestReport, type Person, type Selection
 
 const person = (name: string, group: string | null = null): Person => ({ id: name, name, email: 'a@test.com', group });
 
-const selection = (change: Partial<Selection>): Selection => ({ kind: 'students', scope: 'all', people: [], ...change });
+const selection = (change: Partial<Selection>): Selection => ({
+  kind: 'students',
+  scope: 'all',
+  people: [],
+  ...change,
+});
 
 test('однофамильцев различает группа или адрес', () => {
   expect(describePerson(person('Иванов Пётр', 'ПРИ-123'), 'students')).toBe('Иванов Пётр · ПРИ-123');

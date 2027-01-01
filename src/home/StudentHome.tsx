@@ -1,5 +1,4 @@
 import { useDeadlines, useSubjects } from 'lms-client';
-import { useCallback } from 'react';
 import { Heading } from '@/ui/controls';
 import { QueryScreen } from '@/ui/QueryScreen';
 import { DeadlineList } from './DeadlineList';
@@ -24,15 +23,10 @@ export function StudentHome() {
 function useHome() {
   const deadlines = useDeadlines();
   const subjects = useSubjects();
-  const { refetch: refetchDeadlines } = deadlines;
-  const { refetch: refetchSubjects } = subjects;
   return {
     data: deadlines.data && subjects.data && { deadlines: deadlines.data, subjects: subjects.data },
     error: deadlines.error ?? subjects.error,
     isFetching: deadlines.isFetching || subjects.isFetching,
-    refetch: useCallback(
-      () => Promise.all([refetchDeadlines(), refetchSubjects()]),
-      [refetchDeadlines, refetchSubjects],
-    ),
+    refetch: () => Promise.all([deadlines.refetch(), subjects.refetch()]),
   };
 }

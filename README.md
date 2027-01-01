@@ -19,6 +19,8 @@ npm run android
 
 ```bash
 npm run check   # типы
+npm run lint    # ошибки в коде (ESLint) и оформление (Prettier)
+npm run format  # исправить оформление
 npm test        # модульные тесты и сценарии экранов
 ```
 

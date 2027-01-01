@@ -14,7 +14,9 @@ export function DeadlineList({ deadlines }: { deadlines: Deadline[] }) {
       key={`${task.kind}-${task.id}`}
       title={task.title}
       note={describeDeadline(task)}
-      onPress={() => router.push({ pathname: task.kind === 'TEST' ? '/test/[id]' : '/lab/[id]', params: { id: task.id } })}
+      onPress={() =>
+        router.push({ pathname: task.kind === 'TEST' ? '/test/[id]' : '/lab/[id]', params: { id: task.id } })
+      }
     />
   ));
 }

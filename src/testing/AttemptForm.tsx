@@ -46,6 +46,7 @@ export function AttemptForm({ attempt, onFinished }: Props) {
     }
   };
 
+  // eslint-disable-next-line react-hooks/refs -- leave вызывается после ответа сервера, а не при отрисовке.
   const [autosave] = useState(() => {
     let offline = false;
     return createAutosave(

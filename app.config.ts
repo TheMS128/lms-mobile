@@ -2,7 +2,7 @@ import type { ConfigContext, ExpoConfig } from 'expo/config';
 import { withAndroidManifest } from 'expo/config-plugins';
 import { version } from './package.json';
 
-const overHttps = process.env.EXPO_PUBLIC_API_URL?.startsWith('https:') ?? false;
+const OVER_HTTPS = process.env.EXPO_PUBLIC_API_URL?.startsWith('https:') ?? false;
 
 /** Номер сборки для Android: 1.2.3 → 10203. Растёт вместе с версией, поэтому отдельно его не ведут. */
 function versionCode() {
@@ -24,7 +24,7 @@ export default ({ config }: ConfigContext): ExpoConfig =>
     (android) => {
       const application = android.modResults.manifest.application?.[0];
       if (application) {
-        application.$['android:usesCleartextTraffic'] = overHttps ? 'false' : 'true';
+        application.$['android:usesCleartextTraffic'] = OVER_HTTPS ? 'false' : 'true';
       }
       return android;
     },

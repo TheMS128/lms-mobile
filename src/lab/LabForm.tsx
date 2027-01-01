@@ -121,9 +121,7 @@ export function LabForm({ subjectId, sections, lab }: Props) {
         kind="lab"
         saving={saving}
         deletion={deletion}
-        changed={
-          files.length > 0 || removedIds.length > 0 || JSON.stringify(values) !== JSON.stringify(initial)
-        }
+        changed={files.length > 0 || removedIds.length > 0 || JSON.stringify(values) !== JSON.stringify(initial)}
         problem={problem}
         onProblem={setProblem}
         share={files.length > 0 ? share : undefined}

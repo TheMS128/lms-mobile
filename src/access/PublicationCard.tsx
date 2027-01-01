@@ -10,10 +10,14 @@ export function PublicationCard({ access }: { access: SubjectAccess }) {
   const send = () => action.mutate({ kind: 'publication', published: !published });
 
   const confirmHiding = () =>
-    Alert.alert('Скрыть предмет?', 'Студенты перестанут видеть предмет и его материалы. Их работы и баллы сохранятся.', [
-      { text: 'Отмена', style: 'cancel' },
-      { text: 'Скрыть', style: 'destructive', onPress: send },
-    ]);
+    Alert.alert(
+      'Скрыть предмет?',
+      'Студенты перестанут видеть предмет и его материалы. Их работы и баллы сохранятся.',
+      [
+        { text: 'Отмена', style: 'cancel' },
+        { text: 'Скрыть', style: 'destructive', onPress: send },
+      ],
+    );
 
   return (
     <Card>
