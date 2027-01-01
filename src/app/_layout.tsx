@@ -67,6 +67,9 @@ function Screens() {
         <Stack.Screen name="lab/[id]/edit" options={{ title: 'Практическая работа' }} />
         <Stack.Screen name="review/[id]/index" options={{ title: 'Проверка решений' }} />
         <Stack.Screen name="review/[id]/[submission]" options={{ title: 'Решение студента' }} />
+        <Stack.Screen name="test-results/[id]" options={{ title: 'Результаты студентов' }} />
+        <Stack.Screen name="gradebook/[id]/index" options={{ title: 'Ведомость' }} />
+        <Stack.Screen name="gradebook/[id]/[student]" options={{ title: 'Итоговая оценка' }} />
         <Stack.Screen name="result/[id]" options={{ title: 'Результат теста' }} />
       </Stack.Protected>
       <Stack.Protected guard={status === 'signedOut'}>

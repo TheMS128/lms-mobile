@@ -27,6 +27,11 @@ export default function Subject() {
                   onPress={() => router.push({ pathname: '/course-statistics/[id]', params: { id } })}
                 />
                 <Button
+                  title="Ведомость"
+                  secondary
+                  onPress={() => router.push({ pathname: '/gradebook/[id]', params: { id } })}
+                />
+                <Button
                   title="Публикация и группы"
                   secondary
                   onPress={() => router.push({ pathname: '/subject-access/[id]', params: { id } })}
