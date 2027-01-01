@@ -7,15 +7,6 @@ export type Scope = 'all' | 'group' | 'selected';
 /** Что выбрано на экране отчётов. */
 export type Selection = { kind: Kind; scope: Scope; groupId?: number; people: string[] };
 
-/** Сколько людей показывать сразу: на весь вуз список открывался бы слишком долго. */
-export const SHOWN = 20;
-
-/** Ищет по ФИО: слова можно вводить в любом порядке и не целиком. */
-export function findPeople(people: Person[], search: string) {
-  const words = search.toLowerCase().split(/\s+/).filter(Boolean);
-  return people.filter(({ name }) => words.every((word) => name.toLowerCase().includes(word)));
-}
-
 /** Группа или адрес помогают отличить однофамильцев. */
 export const describePerson = ({ name, email, group }: Person, kind: Kind) =>
   `${name} · ${kind === 'students' ? (group ?? 'без группы') : email}`;

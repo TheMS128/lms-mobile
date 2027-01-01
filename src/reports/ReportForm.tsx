@@ -6,9 +6,9 @@ import { describeError } from '@/api/client';
 import { shareData } from '@/api/download';
 import { Choice, Select } from '@/ui/choice';
 import { Button, Card, textStyles } from '@/ui/controls';
+import { PickList } from '@/ui/PickList';
 import { colors } from '@/ui/theme';
-import { PeoplePicker } from './PeoplePicker';
-import { findProblem, requestReport, type Kind, type Scope, type Selection } from './selection';
+import { describePerson, findProblem, requestReport, type Kind, type Scope, type Selection } from './selection';
 
 const KINDS: Record<Kind, string> = {
   students: 'Успеваемость студентов',
@@ -107,11 +107,12 @@ export function ReportForm({ options }: { options: ReportOptions }) {
             <Text style={textStyles.body}>Групп пока нет.</Text>
           ))}
         {scope === 'selected' && (
-          <PeoplePicker
+          <PickList
             key={kind}
-            kind={kind}
-            people={people}
+            options={people.map((person) => ({ id: person.id, name: person.name, text: describePerson(person, kind) }))}
             selected={actual.people}
+            searchLabel="Найти по ФИО"
+            empty={kind === 'students' ? 'Студентов пока нет.' : 'Преподавателей пока нет.'}
             disabled={report.isPending}
             onChange={(ids) => change({ people: ids })}
           />

@@ -1,17 +1,9 @@
 import type { LmsApi } from 'lms-client';
-import { describePerson, findPeople, findProblem, requestReport, type Person, type Selection } from './selection';
+import { describePerson, findProblem, requestReport, type Person, type Selection } from './selection';
 
 const person = (name: string, group: string | null = null): Person => ({ id: name, name, email: 'a@test.com', group });
 
 const selection = (change: Partial<Selection>): Selection => ({ kind: 'students', scope: 'all', people: [], ...change });
-
-test('поиск по частям ФИО в любом порядке', () => {
-  const people = [person('Иванова Анна Сергеевна'), person('Иванов Пётр')];
-
-  expect(findPeople(people, ' анна ИВАН ')).toEqual([people[0]]);
-  expect(findPeople(people, '')).toEqual(people);
-  expect(findPeople(people, 'Сидоров')).toEqual([]);
-});
 
 test('однофамильцев различает группа или адрес', () => {
   expect(describePerson(person('Иванов Пётр', 'ПРИ-123'), 'students')).toBe('Иванов Пётр · ПРИ-123');
